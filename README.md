@@ -1,523 +1,387 @@
-# ⚽ Football Places Booking System - Backend
+# ⚽ Football Places Booking System
 
 <div align="center">
 
-![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.3-green?style=for-the-badge&logo=spring)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-blue?style=for-the-badge&logo=postgresql)
-![Docker](https://img.shields.io/badge/Docker-blue?style=for-the-badge&logo=docker)
-![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)
+A comprehensive web application for managing football bookings, teams, and matches with real-time notifications and administrative controls.
 
-A comprehensive Spring Boot REST API system for managing football field bookings, team management, and match organization.
+[![Angular](https://img.shields.io/badge/Angular-20.0.0-red.svg)](https://angular.io/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Latest-blue.svg)](https://www.typescriptlang.org/)
+[![Material UI](https://img.shields.io/badge/Material_UI-20.1.2-0081CB.svg)](https://material.angular.io/)
 
 </div>
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table of Contents
 
-- [🎯 Overview](#🎯-overview)
-- [✨ Features](#✨-features)
-- [🏗️ Architecture](#🏗️-architecture)
-- [🗄️ Database Design](#🗄️-database-design)
-- [🛠️ Technologies Used](#🛠️-technologies-used)
-- [⚡ Installation](#⚡-installation)
-- [🐳 Docker Deployment](#🐳-docker-deployment)
-- [📚 API Documentation](#📚-api-documentation)
-- [🔧 Configuration](#🔧-configuration)
-- [🤝 Contributing](#🤝-contributing)
+- [Introduction](#introduction)
+- [Project Features](#project-features)
+- [Technology Stack](#technology-stack)
+- [Quick Preview](#quick-preview)
+- [Installation](#installation)
+- [Usage](#usage)
+- [API Integration](#api-integration)
+- [Project Structure](#project-structure)
 
----
-
-## 🎯 Overview
-
-The **Football Places Booking System** is a comprehensive backend solution designed to facilitate football field reservations, team management, and match organization. Built with **Spring Boot 3.5.3** and **Java 21**, this system provides a robust REST API for managing users, teams, bookings, and real-time match coordination.
-
-### Key Capabilities
-- 🏟️ **Field Management**: Comprehensive football venue management system
-- 👥 **Team Organization**: Create and manage teams with member hierarchies  
-- 📅 **Match Booking**: Schedule and coordinate football matches
-- 🔐 **Secure Authentication**: JWT-based security with role-based access control
-- 📧 **Email Notifications**: Automated email system for invitations and updates
-- 🔄 **Real-time Updates**: WebSocket support for live match coordination
 
 ---
 
-## ✨ Features
+## Introduction
 
-### 🔐 Authentication & Authorization
-- **JWT Token Authentication** with secure user sessions
-- **Role-based Access Control** (Admin, User roles)
-- **User Registration & Login** with email verification
-- **Password Security** with BCrypt encryption
+The **Football Places Booking System** is a modern, full-featured web application designed to streamline the process of booking football fields and managing teams. Built with Angular 20 and Material Design, this application provides an intuitive interface for users to:
 
-### 👥 User Management
-- **User Profile Management** with status tracking (Active, Inactive, Banned)
-- **User Search & Filtering** with pagination support
-- **Account Verification** and password management
+- Browse and book available football fields
+- Create and manage teams
+- Organize matches with team members
+- Receive real-time notifications for bookings and team activities
+- Access comprehensive admin controls for system management
+
+The system supports multiple user roles (Admin, Manager, Player) with different levels of access and functionality, ensuring secure and efficient management of football field bookings.
+
+---
+
+##  Project Features
 
 ### 🏟️ Place Management
-- **Football Venue Registration** with detailed information
-- **Place Types Support** (Indoor, Outdoor, Hybrid fields)
-- **Location-based Search** and filtering capabilities
-- **Image Management** for venue visualization
+- **Browse Football Fields**: View available football fields with detailed information including capacity, and location
+- **Real-time Availability**: Check field availability in real-time with interactive calendar views
+- **Place Types**: Support for different types of fields (5-a-side, 7-a-side, 11-a-side)
+- **Admin Controls**: Full CRUD operations for managing football places (Admin only)
 
-### 👨‍👩‍👧‍👦 Team Management
-- **Team Creation & Management** by organizers
-- **Team Member Invitation System** with acceptance/rejection workflow
-- **Role-based Team Hierarchy** (Organizer, Members)
-- **Team Join Requests** with approval system
+### 📅 Booking System
+- **Smart Booking**: Book time slots with conflict detection and validation
+- **Booking Management**: View, modify, and cancel bookings within policy guidelines
+- **Team Integration**: Link bookings with team members for organized matches
+- **Participant Invitations**: Invite team members to upcoming matches
+- **Booking History**: Track all past and upcoming bookings in the user dashboard
 
-### 📅 Match Booking & Coordination
-- **Match Scheduling** with time slot management
-- **Match Participant Management** with invitation system
-- **Match Status Tracking** (Pending, Confirmed, Cancelled, Completed)
-- **Calendar View** for upcoming and past matches
+### 👥 Team Management
+- **Create Teams**: Form football teams with customizable names and details
+- **Team Invitations**: Invite players to join your team with request management
+- **Team Requests**: Accept or reject team join requests
+- **Team Details**: View comprehensive team information and member lists
 
-### 📨 Request & Notification System
-- **Team Invitation Requests** with automated workflows
-- **Match Participation Invitations** 
-- **Email Notification System** with HTML templates
-- **Request Status Management** (Pending, Accepted, Rejected)
+### 🔔 Notifications
+- **Real-time Updates**: WebSocket-based real-time notifications for instant updates
+- **Notification Types**: Booking confirmations, team invitations, match reminders, and more
+- **Notification Center**: Centralized notification management with read/unread status
+- **Email Integration**: Automated email notifications for important events
 
-### 🔄 Real-time Features
-- **WebSocket Integration** for live updates
-- **Real-time Match Coordination**
-- **Live Booking Status Updates**
+### 👤 User Management
+- **Authentication**: Secure JWT-based authentication system
+- **User Roles**: Support for Admin, Manager, and Player roles
+- **Profile Management**: Update user profiles and preferences
+- **Admin Dashboard**: Comprehensive user management for administrators
 
----
-
-## 🏗️ Architecture
-
-### System Architecture
-```
-┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
-│   Frontend      │────│   REST API       │────│   Database      │
-│   (Client)      │    │   Spring Boot    │    │   PostgreSQL    │
-└─────────────────┘    └──────────────────┘    └─────────────────┘
-                              │
-                       ┌──────────────────┐
-                       │   Email Service  │
-                       │   SMTP Gmail     │
-                       └──────────────────┘
-```
-
-### Package Structure
-```
-src/main/java/hypercell/final_project/football_places_booking_system/
-├── 📁 controller/          # REST API Controllers
-├── 📁 service/            # Business Logic Layer
-│   ├── Interfaces/        # Service Interfaces
-│   └── Impl/             # Service Implementations
-├── 📁 repository/         # Data Access Layer (JPA Repositories)
-├── 📁 model/             # Data Models
-│   ├── db/               # JPA Entities
-│   ├── dto/              # Data Transfer Objects
-│   └── enums/            # Enumeration Classes
-├── 📁 security/          # Security Configuration
-├── 📁 config/            # Application Configuration
-└── 📁 exception/         # Custom Exception Handlers
-```
+### 📊 Dashboard
+- **Overview Statistics**: Visual representation of bookings, teams, and user activity
+- **Calendar Integration**: FullCalendar integration for scheduling and booking visualization
+- **Quick Actions**: Easy access to frequently used features
+- **Role-based Views**: Customized dashboard based on user roles
 
 ---
 
-## 🗄️ Database Design
+##  Technology Stack
 
-The system uses **PostgreSQL** as the primary database with **JPA/Hibernate** for ORM mapping. Database migrations are managed through **Liquibase** change logs.
+### Frontend Framework
+- **Angular 20.0.0**: Latest Angular framework for building dynamic web applications
+- **TypeScript**: Strongly-typed programming language for enhanced code quality
+- **RxJS 7.8.0**: Reactive programming with observables
 
-### Entity Relationship Diagram
+### UI Libraries
+- **Angular Material 20.1.2**: Material Design components for Angular
+- **Angular CDK 20.1.2**: Component Development Kit for custom components
+- **Bootstrap 5.3.7**: Responsive grid system and utilities
+- **FontAwesome 7.0.0**: Icon library for rich visual elements
 
-<div align="center">
+### Calendar & Scheduling
+- **FullCalendar 6.1.18**: Interactive calendar for booking management
+- **FullCalendar Angular**: Angular integration for FullCalendar
 
-![Database ERD](Database/ERD.png)
-*Complete Entity Relationship Diagram*
+### Real-time Communication
+- **STOMP.js 7.1.1**: STOMP protocol client for WebSocket communication
+- **SockJS Client 1.6.1**: WebSocket polyfill for real-time updates
 
-![MySQL ERF](Database/ERF-Mysql.png)
-*MySQL Entity Relationship Format*
+### Development Tools
+- **Angular CLI 20.0.5**: Command-line interface for Angular development
+- **Vite**: Fast build tool and development server
+- **Prettier**: Code formatter for consistent code style
+- **TypeScript Compiler**: Type checking and compilation
 
-![Relational Entity Diagram](Database/RE.png)
-*Relational Entity Structure*
-
-</div>
-
-### Core Entities
-
-#### 👤 User Entity
-```java
-- id: UUID (Primary Key)
-- username: String (Unique)
-- email: String (Unique)
-- password: String (Encrypted)
-- role: UserRole (ADMIN, USER)
-- status: UserStatus (ACTIVE, INACTIVE, BANNED)
-- createdAt, updatedAt: Timestamps
-```
-
-#### 🏟️ Place Entity
-```java
-- id: UUID (Primary Key)
-- name: String
-- description: String
-- location: String
-- placeType: PlaceType (INDOOR, OUTDOOR, HYBRID)
-- imageUrl: String
-```
-
-#### 👥 Team Entity
-```java
-- id: UUID (Primary Key)
-- name: String (Unique)
-- description: String
-- creator: User (Foreign Key)
-- teamMembers: List<TeamMember>
-- bookingMatches: List<BookingMatch>
-```
-
-#### 📅 BookingMatch Entity
-```java
-- id: UUID (Primary Key)
-- startTime: LocalDateTime
-- endTime: LocalDateTime
-- status: MatchStatus
-- place: Place (Foreign Key)
-- user: User (Foreign Key)
-- team: Team (Foreign Key)
-- participants: List<MatchParticipant>
-```
-
-### Database Configuration
-
-**JPA/Hibernate Configuration:**
-```yaml
-spring:
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
-```
-
-**Connection Settings:**
-```yaml
-spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5432/footballPlayer
-    username: postgres
-    password: ${DB_PASSWORD}
-    driver-class-name: org.postgresql.Driver
-```
+### Deployment
+- **Docker**: Containerization for easy deployment
+- **Docker Compose**: Multi-container orchestration
+- **Nginx**: Production web server (configured in Docker)
 
 ---
 
-## 🛠️ Technologies Used
+##  Quick Preview
 
-### Backend Framework
-- **Java 21** - Latest LTS version with modern features
-- **Spring Boot 3.5.3** - Enterprise-grade framework
-- **Spring Security** - Authentication and authorization
-- **Spring Data JPA** - Data persistence layer
-- **Spring Web** - REST API development
-- **Spring Mail** - Email service integration
+### Home Page
+![Home Page](screenshots/home-page.png)
 
-### Database & ORM
-- **PostgreSQL** - Primary relational database
-- **Hibernate** - Object-Relational Mapping
-- **Liquibase** - Database migration management
-- **JPA Repositories** - Data access abstraction
+### Dashboard Overview
+![Player Dashboard](screenshots/player-dashboard.png)
+![Admin Dashboard](screenshots/admin-dashboard.png)
+*Comprehensive dashboard with statistics and quick actions*
 
-### Security & Authentication
-- **JWT (JSON Web Tokens)** - Stateless authentication
-- **BCrypt** - Password hashing
-- **Spring Security** - Comprehensive security framework
-
-### Communication & Messaging
-- **Spring WebSocket** - Real-time communication
-- **JavaMail API** - Email notification system
-- **Thymeleaf** - Email template engine
-
-### Development & DevOps
-- **Maven** - Dependency management and build automation
-- **Docker & Docker Compose** - Containerization
-- **Lombok** - Boilerplate code reduction
-- **Spring Boot DevTools** - Development utilities
-
-### Testing & Validation
-- **Spring Boot Test** - Comprehensive testing framework
-- **JUnit 5** - Unit testing
-- **Spring Security Test** - Security testing
-- **Bean Validation** - Input validation
-
----
-
-## ⚡ Installation
-
-### Prerequisites
-- **Java 21** or higher
-- **Maven 3.8+**
-- **PostgreSQL 12+**
-- **Docker** (optional, for containerized deployment)
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com/Football-Places-Booking-System/Football-Places-Booking-System-Backend.git
-cd Football-Places-Booking-System-Backend/football-places-booking-system
-```
-
-### 2. Database Setup
-Create a PostgreSQL database:
-```sql
-CREATE DATABASE footballPlayer;
-CREATE USER postgres WITH PASSWORD 'your_password';
-GRANT ALL PRIVILEGES ON DATABASE footballPlayer TO postgres;
-```
-
-### 3. Configuration
-Copy the template configuration file:
-```bash
-cp src/main/resources/application-template.yml src/main/resources/application.yml
-```
-
-Update `application.yml` with your database credentials:
-```yaml
-spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5432/footballPlayer
-    username: postgres
-    password: your_password
-
-  mail:
-    username: your_email@gmail.com
-    password: your_app_password
-
-app:
-  security:
-    jwt:
-      secret-key: your_jwt_secret_key
-```
-
-### 4. Build and Run
-```bash
-# Install dependencies and build
-mvn clean install
-
-# Run the application
-mvn spring-boot:run
-```
-
-The application will start on `http://localhost:8080`
-
----
-
-## 🐳 Docker Deployment
-
-### Quick Start with Docker Compose
-```bash
-# Build and start all services
-docker-compose up --build
-
-# Run in background
-docker-compose up -d --build
-
-# View logs
-docker-compose logs -f
-
-# Stop services
-docker-compose down
-```
-
-### Manual Docker Build
-```bash
-# Build the JAR file
-mvn clean package -DskipTests
-
-# Build Docker image
-docker build -t football-booking-system .
-
-# Run with external PostgreSQL
-docker run -p 8080:8080 \
-  -e SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/footballPlayer \
-  -e SPRING_DATASOURCE_USERNAME=postgres \
-  -e SPRING_DATASOURCE_PASSWORD=your_password \
-  football-booking-system
-```
-
-### Docker Configuration
-The `docker-compose.yml` includes:
-- **Spring Boot Application** (Port 8080)
-- **PostgreSQL Database** (Port 5432)
-- **Health Checks** for service dependencies
-- **Volume Persistence** for database data
-- **Network Configuration** for service communication
-
----
-
-## 📚 API Documentation
-
-### Base URL
-```
-http://localhost:8080/api
-```
-
-### Authentication Endpoints
-```http
-POST /auth/register          # User registration
-POST /auth/login             # User login
-```
-
-### User Management
-```http
-GET    /users                # Get all users (Admin only)
-GET    /users/{id}           # Get user by ID
-PATCH  /users/{id}           # Update user
-DELETE /users/{id}           # Delete user
-POST   /users/check-password # Verify password
-```
-
-### Place Management
-```http
-GET    /place/all            # Get all places (with filtering)
-GET    /place/{id}           # Get place by ID
-POST   /place                # Create place (Admin only)
-PATCH  /place/{id}           # Update place (Admin only)
-DELETE /place/{id}           # Delete place (Admin only)
-```
+### Match Booking
+![manage-bookings](screenshots/manage-bookings.png)
+![my-bookings](screenshots/my-bookings.png)
+![new-booking](screenshots/new-booking.png)
+![calendar](screenshots/calender.png)
+*Interactive calendar for booking football fields*
 
 ### Team Management
-```http
-GET    /teams                # Get all teams
-GET    /teams/{id}           # Get team by ID
-POST   /teams                # Create team
-PATCH  /teams/{id}           # Update team
-DELETE /teams/{id}           # Delete team
-```
+![my-teams](screenshots/my-teams.png)
+![manage-team](screenshots/manage-team.png)
+*Manage teams, members, and team activities*
 
-### Booking Management
-```http
-GET    /booking-matches      # Get all bookings
-GET    /booking-matches/{id} # Get booking by ID
-POST   /booking-matches      # Create booking
-PATCH  /booking-matches/{id} # Update booking
-DELETE /booking-matches/{id} # Cancel booking
-```
+---
 
-### Request System
-```http
-GET    /requests/received    # Get received requests
-GET    /requests/sent        # Get sent requests
-POST   /requests             # Create request
-PATCH  /requests/{id}        # Respond to request
-```
+##  Installation
 
-### Authentication Headers
-```http
-Authorization: Bearer <jwt_token>
-Content-Type: application/json
-```
+### Prerequisites
 
-### Example API Calls
+Before you begin, ensure you have the following installed:
+- **Node.js** (v18 or higher)
+- **npm** (v9 or higher) or **yarn**
+- **Angular CLI** (v20 or higher)
+- **Git**
 
-**User Registration:**
+### Clone the Repository
+
+### Install Dependencies
+
 ```bash
-curl -X POST http://localhost:8080/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{
-    "username": "john_doe",
-    "email": "john@example.com",
-    "password": "securePassword123",
-    "role": "USER"
-  }'
+npm install
+# or
+yarn install
 ```
 
-**Create Team:**
+### Environment Configuration
+
+1. Create a `proxy.conf.json` file if not exists (already configured):
+```json
+{
+  "/api": {
+    "target": "http://localhost:8080",
+    "secure": false,
+    "changeOrigin": true
+  }
+}
+```
+
+2. Update API endpoints in services if needed
+
+### Development Server
+
+Start the development server:
+
 ```bash
-curl -X POST http://localhost:8080/api/teams \
-  -H "Authorization: Bearer <your_jwt_token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Arsenal FC",
-    "description": "Professional football team"
-  }'
+npm start
+# or
+ng serve --proxy-config proxy.conf.json
 ```
+
+Navigate to `http://localhost:4200/` in your browser. The application will automatically reload when you change any source files.
 
 ---
 
-## 🔧 Configuration
+##  Usage
 
-### Environment Variables
+### Building for Production
+
+To build the project for production:
+
 ```bash
-# Database Configuration
-DB_URL=jdbc:postgresql://localhost:5432/footballPlayer
-DB_USERNAME=postgres
-DB_PASSWORD=your_password
-
-# JWT Configuration
-JWT_SECRET=your_jwt_secret_key
-JWT_EXPIRATION=86400000
-
-# Email Configuration
-MAIL_USERNAME=your_email@gmail.com
-MAIL_PASSWORD=your_app_password
-
-# Server Configuration
-SERVER_PORT=8080
+npm run build
+# or
+ng build
 ```
 
-### Profile-based Configuration
-- **Development Profile**: `application-dev.yml`
-- **Production Profile**: `application-prod.yml`
-- **Test Profile**: `application-test.yml`
+The build artifacts will be stored in the `dist/` directory, optimized for production deployment.
 
-Run with specific profile:
+### Running Tests
+
+Execute unit tests:
+
 ```bash
-mvn spring-boot:run -Dspring-boot.run.profiles=dev
+npm test
+# or
+ng test
+```
+
+### Docker Deployment
+
+Build and run using Docker:
+
+```bash
+# Build the Docker image
+docker build -t football-booking-ui .
+
+# Run with Docker Compose
+docker-compose up -d
+```
+
+The application will be available at `http://localhost:80`
+
+### Code Scaffolding
+
+Generate new components:
+
+```bash
+ng generate component component-name
+ng generate service service-name
+ng generate guard guard-name
 ```
 
 ---
 
-## 🤝 Contributing
+##  API Integration
 
-### Development Setup
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Make your changes and commit: `git commit -m 'Add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
+This frontend application integrates with a Spring Boot backend API. The main API endpoints include:
 
-### Code Style Guidelines
-- Follow **Java 21** best practices
-- Use **Lombok** for boilerplate code reduction
-- Implement proper **exception handling**
-- Write comprehensive **unit tests**
-- Follow **REST API** conventions
-- Document all **public methods**
+### Authentication
+- `POST /api/auth/login` - User login
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/refresh` - Refresh JWT token
 
-### Pull Request Process
-1. Ensure all tests pass: `mvn test`
-2. Update documentation if needed
-3. Add tests for new features
-4. Follow the existing code style
-5. Update the README if necessary
+### Users
+- `GET /api/users` - Get all users (Admin)
+- `GET /api/users/{id}` - Get user by ID
+- `PUT /api/users/{id}` - Update user
+- `DELETE /api/users/{id}` - Delete user (Admin)
+
+### Places
+- `GET /api/places` - Get all places
+- `GET /api/places/{id}` - Get place by ID
+- `POST /api/places` - Create place (Admin)
+- `PUT /api/places/{id}` - Update place (Admin)
+- `DELETE /api/places/{id}` - Delete place (Admin)
+
+### Bookings
+- `GET /api/bookings` - Get user bookings
+- `GET /api/bookings/{id}` - Get booking details
+- `POST /api/bookings` - Create booking
+- `PUT /api/bookings/{id}` - Update booking
+- `DELETE /api/bookings/{id}` - Cancel booking
+
+### Teams
+- `GET /api/teams` - Get all teams
+- `GET /api/teams/{id}` - Get team details
+- `POST /api/teams` - Create team
+- `PUT /api/teams/{id}` - Update team
+- `DELETE /api/teams/{id}` - Delete team
+
+### Notifications
+- `GET /api/notifications` - Get user notifications
+- `PUT /api/notifications/{id}/read` - Mark as read
+- `WebSocket /ws` - Real-time notifications
+
+**Note**: Update the `proxy.conf.json` file with your backend API URL.
 
 ---
 
-## 📝 License
+##  Project Structure
 
-This project is part of a final internship project developed for learning purposes.
-
----
-
-## 👥 Team
-
-Developed as part of HyperCell Final Project - Football Places Booking System
-
----
-
-<div align="center">
-
-**⚽ Ready to revolutionize football field booking? Get started now! ⚽**
-
-
-</div>
+```
+Football-Places-Booking-System-UI/Frontend/
+├── src/
+│   ├── app/
+│   │   ├── core/                          # Core functionality
+│   │   │   ├── enums/                     # Enumerations
+│   │   │   │   ├── place-type.enum.ts     # Place type definitions
+│   │   │   │   └── user-role.ts           # User role definitions
+│   │   │   ├── guards/                    # Route guards
+│   │   │   │   └── auth-guard.ts          # Authentication guard
+│   │   │   ├── interceptors/              # HTTP interceptors
+│   │   │   │   ├── auth.interceptor.ts    # Auth header injection
+│   │   │   │   ├── error.interceptor.ts   # Error handling
+│   │   │   │   └── token-interceptor.ts   # JWT token management
+│   │   │   ├── models/                    # Data models
+│   │   │   │   ├── iuser.model.ts         # User interface
+│   │   │   │   ├── iplace.model.ts        # Place interface
+│   │   │   │   ├── iteam-member.model.ts  # Team member interface
+│   │   │   │   └── ierror-code.model.ts   # Error code interface
+│   │   │   ├── services/                  # Core services
+│   │   │   │   ├── auth.service.ts        # Authentication
+│   │   │   │   ├── user.service.ts        # User management
+│   │   │   │   ├── place.service.ts       # Place management
+│   │   │   │   ├── booking.service.ts     # Booking operations
+│   │   │   │   ├── team.service.ts        # Team management
+│   │   │   │   ├── team-member.service.ts # Team member operations
+│   │   │   │   ├── notification.service.ts # Notifications
+│   │   │   │   ├── websocket.service.ts   # WebSocket connection
+│   │   │   │   ├── error-handler.service.ts # Error handling
+│   │   │   │   └── error-mapping.service.ts # Error mapping
+│   │   │   └── utils/                     # Utility functions
+│   │   │       ├── error-utils.ts         # Error utilities
+│   │   │       └── utils.ts               # General utilities
+│   │   │
+│   │   ├── features/                      # Feature modules
+│   │   │   ├── auth/                      # Authentication
+│   │   │   │   ├── login/                 # Login component
+│   │   │   │   └── register/              # Registration component
+│   │   │   ├── dashboard/                 # Dashboard
+│   │   │   │   ├── dashboard-layout/      # Dashboard layout
+│   │   │   │   ├── overview-page/         # Overview page
+│   │   │   │   └── admin-dashboard/       # Admin dashboard
+│   │   │   ├── bookings/                  # Booking management
+│   │   │   │   ├── booking-list/          # List bookings
+│   │   │   │   ├── booking-form/          # Create booking
+│   │   │   │   ├── booking-details/       # Booking details
+│   │   │   │   ├── invite-participants/   # Invite to match
+│   │   │   │   └── admin-booking-management/ # Admin controls
+│   │   │   ├── places/                    # Place management
+│   │   │   │   └── place-list/            # List places
+│   │   │   ├── teams/                     # Team management
+│   │   │   │   ├── team-list/             # List teams
+│   │   │   │   ├── team-details/          # Team details
+│   │   │   │   ├── create-team/           # Create team
+│   │   │   │   ├── team-requests/         # Join requests
+│   │   │   │   └── invite-player/         # Invite players
+│   │   │   ├── matches/                   # Match management
+│   │   │   ├── notifications/             # Notification center
+│   │   │   └── users/                     # User management
+│   │   │       └── user-list/             # List users (Admin)
+│   │   │
+│   │   ├── home/                          # Landing page
+│   │   │   ├── home-page/                 # Main home page
+│   │   │   ├── home-navbar/               # Navigation bar
+│   │   │   ├── hero-section/              # Hero section
+│   │   │   ├── features-section/          # Features showcase
+│   │   │   ├── about-section/             # About section
+│   │   │   ├── contact-section/           # Contact section
+│   │   │   └── home-footer/               # Footer
+│   │   │
+│   │   ├── shared/                        # Shared components
+│   │   │   ├── sidebar/                   # Navigation sidebar
+│   │   │   ├── confirmation-dialog/       # Confirmation dialogs
+│   │   │   ├── error-notifications/       # Error display
+│   │   │   ├── error-demo/                # Error testing
+│   │   │   └── not-found/                 # 404 page
+│   │   │
+│   │   ├── app.config.ts                  # App configuration
+│   │   ├── app.routes.ts                  # Route definitions
+│   │   └── app.ts                         # Root component
+│   │
+│   ├── index.html                         # Main HTML file
+│   ├── main.ts                            # Bootstrap file
+│   ├── styles.css                         # Global styles
+│   └── custom-theme.scss                  # Material theme
+│
+├── public/                                # Static assets
+│   ├── logo.png                           # Application logo
+│   ├── field.png                          # Field icons
+│   └── [other images]                     # Images & icons
+│
+├── .angular/                              # Angular cache
+├── .vscode/                               # VS Code settings
+├── angular.json                           # Angular configuration
+├── package.json                           # Dependencies
+├── tsconfig.json                          # TypeScript config
+├── docker-compose.yml                     # Docker compose
+├── Dockerfile                             # Docker image
+├── proxy.conf.json                        # Proxy configuration
+└── README.md                              # This file
